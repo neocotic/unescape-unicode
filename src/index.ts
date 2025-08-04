@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 Alasdair Mercer
+ * Copyright (C) 2025 neocotic
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -20,37 +20,5 @@
  * SOFTWARE.
  */
 
-'use strict';
-
-/**
- * Contains functions for generating error messages used throughout <code>unescape-unicode</code>.
- *
- * @type {Object.<string, Function>}
- */
-const errors = {
-
-  /**
-   * Returns the error message to be used when insufficient characters were found within the input string to represent a
-   * valid Unicode escape.
-   *
-   * @param {number} missing - the number of characters missing (negative)
-   * @return {string} The error message.
-   */
-  insufficientCharacters(missing) {
-    return `Insufficient characters found: ${missing}`;
-  },
-
-  /**
-   * Returns the error message to be used when an unexpected character is found within the Unicode escape.
-   *
-   * @param {string} ch - the unexpected character that was found
-   * @param {number} index - the index at which <code>ch</code> was found relative to the input string
-   * @return {string} The error message.
-   */
-  unexpectedCharacter(ch, index) {
-    return `Unexpected character "${ch}" found at ${index}`;
-  }
-
-};
-
-module.exports = errors;
+export * from "./replacer.js";
+export * from "./unescape-unicode.js";
