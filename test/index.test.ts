@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2018 Alasdair Mercer
+ * Copyright (C) 2025 neocotic
  *
  * Permission is hereby granted, free of charge, to any person obtaining a copy
  * of this software and associated documentation files (the "Software"), to deal
@@ -20,28 +20,24 @@
  * SOFTWARE.
  */
 
-'use strict';
+import * as assert from "node:assert";
+import { describe, it } from "node:test";
+import * as index from "../src/index.js";
 
-const assert = require('assert');
+describe("index", () => {
+  it("should only have expected named exports", () => {
+    const expected = new Set([
+      "composeReplacer",
+      "replaceConstant",
+      "replaceChar",
+      "replaceChars",
+      "replaceCode",
+      "replaceCodes",
+      "replaceUnescaped",
+      "unescapeUnicode",
+    ]);
+    const actual = new Set(Object.keys(index));
 
-const errors = require('../src/errors');
-
-describe('errors', () => {
-  describe('.insufficientCharacters', () => {
-    it('should return an error message for missing characters', () => {
-      const expected = 'Insufficient characters found: -4';
-      const actual = errors.insufficientCharacters(-4);
-
-      assert.equal(actual, expected);
-    });
-  });
-
-  describe('.unexpectedCharacter', () => {
-    it('should return an error message for unexpected character', () => {
-      const expected = 'Unexpected character "x" found at 1';
-      const actual = errors.unexpectedCharacter('x', 1);
-
-      assert.equal(actual, expected);
-    });
+    assert.deepStrictEqual(actual, expected);
   });
 });
